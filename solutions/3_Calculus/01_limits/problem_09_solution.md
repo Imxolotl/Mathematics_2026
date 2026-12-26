@@ -85,24 +85,28 @@ is a **vertical asymptote** of $f(x) = \frac{1}{x - 2}$. (In addition, since $\l
 #### Sketch of $f(x) = \frac{1}{x - 2}$
 
 ```text
-               y
-               ^
-               |       :      |
-               |       :      |   <- Right branch (x > 2):
-               |       :       \     as x -> 2+, f(x) -> +infinity
-               |       :        \
-               |       :         ' .
-               |       :             ' - - . _
-        -------+-------+-----------------------> x
-             0 | . - - : (2,0)
-              /        :
-            * (0,-1/2) :
-           /   |       :
-          |    |       :
-          |    |       :   <- Left branch (x < 2):
-          |    |       :      as x -> 2-, f(x) -> -infinity
-                       ^
-               Vertical asymptote x = 2
+                      y
+                      ^
+                      |         : ^
+                      |         : |   <- Right branch (x > 2):
+                      |         : |      as x -> 2+, f(x) -> +infinity
+                      |         :  \
+                      |         :   \
+                      |         :    * (3, 1)
+                      |         :      ' - . _
+                      |         :              ' - - - . _
+    ------------------+---------+-------------------------> x
+      ' - - - . _    0|         : (2, 0)
+         (0,-1/2)  ' -* .       :
+                      |   \     :
+                      |    *    :  <- (1, -1)
+                      |     \   :
+                      |      \  :
+                      |       | :   <- Left branch (x < 2):
+                      |       | :      as x -> 2-, f(x) -> -infinity
+                      |       v :
+                                ^
+                        Vertical asymptote x = 2
 ```
 
 #### Geometric Interpretation on the Graph

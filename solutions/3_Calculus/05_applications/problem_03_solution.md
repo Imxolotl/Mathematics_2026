@@ -124,4 +124,4 @@ $$
 
 ## Why This Exercise Matters
 
-- **Why the Physical Domain Rejects Spurious Algebraic Roots:** Algebraically, $V(x) = 4x^3 - 140x^2 + 1200x$ has a local minimum at $x_+ \approx 17.68$ (where two negative factors $(30 - 2x)(40 - 2x) > 0$ multiply to a positive number!). Restricting upfront to $D_V = (0, 15)$ immediately eliminates that unphysical root.
+- **Why the Physical Domain Rejects Spurious Algebraic Roots:** Algebraically, $V(x) = 4x^3 - 140x^2 + 1200x$ has a local minimum at $x_+ = \frac{35 + 5\sqrt{13}}{3} \approx 17.68 \in (15, 20)$, where the width factor $30 - 2x_+ \approx -5.35 < 0$ is negative while the length factor $40 - 2x_+ \approx +4.65 > 0$ remains positive, making their product (and the algebraic volume $V(x_+) \approx -439.7$) negative. Restricting upfront to the physical domain $D_V = (0, 15)$ immediately eliminates that unphysical root.

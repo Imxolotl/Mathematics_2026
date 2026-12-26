@@ -113,18 +113,32 @@ Since $(x^2 + 1)^3 > 0$, $f''(x)$ vanishes and changes sign at **three inflectio
 | $(\sqrt{3}, \infty)$ | $+$ | $-$ | $+$ | Decreasing toward $0^+$, convex ($\cup$) |
 
 ```text
-                       y
-                       ^
-                 1/2 - + - - - - - - - * (1, 1/2) Global Max
-                       |            . ' ' .
-                       |          /         o (sqrt(3), sqrt(3)/4) IP
-                       |         /            ' - . _
-    _ . - - - - - - - -+--------o---------------------+---------> x
-             \        0|      (0,0)                   1    sqrt(3)
- (-sqrt(3),   o        |   Zero & IP
- -sqrt(3)/4)    ' . _  |  . '
-                -1/2 - * ' (-1, -1/2) Global Min
+                                    y
+                                    ^
+                                    |     (1, 1/2) Global Max
+                                    |       v
+                               1/2 -+ - - - * . _
+                                    |     /       o .     <- IP (sqrt(3), sqrt(3)/4)
+                                    |   /             \ . _
+                  -sqrt(3)  -1      | /                     ' - - - . _ _
+    ------------------+-----+-------o-------+-----+-----------------------> x
+      ' ' - - . _                 / |0      1   sqrt(3)
+                  ' \           /   |  (0, 0) Zero & IP
+                     'o . _   /     |
+                      ^    '* - - - +- -1/2
+                      |     ^       |
+                      |     |       |
+     (-sqrt(3), -sqrt(3)/4) (-1, -1/2) Global Min
+               IP
 ```
+
+- Left tail ($x \to -\infty$): approaches the horizontal asymptote $y = 0$ from **below** ($0^-$).
+- `o` at $\left(-\sqrt{3}, -\frac{\sqrt{3}}{4}\right)$: left inflection point ($\cap \to \cup$).
+- `*` at $\left(-1, -\frac{1}{2}\right)$ (to the left of the $y$-axis): global and local minimum.
+- `o` at $(0, 0)$ (at the intersection of the axes): unique zero and central inflection point ($\cup \to \cap$) with slope $f'(0) = 1$.
+- `*` at $\left(1, \frac{1}{2}\right)$ (to the right of the $y$-axis): global and local maximum.
+- `o` at $\left(\sqrt{3}, \frac{\sqrt{3}}{4}\right)$: right inflection point ($\cap \to \cup$).
+- Right tail ($x \to +\infty$): approaches the horizontal asymptote $y = 0$ from **above** ($0^+$).
 
 ---
 

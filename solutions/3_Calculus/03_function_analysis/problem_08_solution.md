@@ -88,22 +88,28 @@ $$
 ### 4. Sketch of the Graph Marking All Identified Features
 
 ```text
-               y
-               ^
-      \        |        /
-       \       |       /
-  (-2,0)*------+------* (2,0) ---> x
-         \   . * .   /     (0,0): Local Max
-          \ /  |  \ /
-    IP1 -> o   |   o <- IP2: (+-sqrt(6)/3, -20/9) approx (+-0.82, -2.22)
-           \   |   /
-            ' -*- '  *      (-sqrt(2), -4) & (sqrt(2), -4): Local & Global Min
-              -4
+                                  y
+                                  ^
+           \                      |                      /
+            \               (0,0) |                     /
+      (-2,0) \          Local Max |                    / (2,0)
+    ----------*-------------------*-------------------*----------> x
+               \              . - | - .              /
+                \           /     |     \           /
+   IP1:          \  IP1-> o       +       o <-IP2  /          IP2:
+   (-sqrt(6)/3,   \     /         | -20/9   \     /    (sqrt(6)/3,
+      -20/9)       \   /          |          \   /        -20/9)
+                    \ /           |           \ /
+                     * - - - - - -+- - - - - - *
+                     ^           -4            ^
+               (-sqrt(2), -4)            (sqrt(2), -4)
+              Local & Global Min        Local & Global Min
 ```
 
-- `*` at $(0, 0)$: local maximum (in the concave-down arch).
-- `o` at $\left(-\frac{\sqrt{6}}{3}, -\frac{20}{9}\right)$ and $\left(\frac{\sqrt{6}}{3}, -\frac{20}{9}\right)$: inflection points where curvature switches between $\cup$ and $\cap$.
-- `*` at $\left(-\sqrt{2}, -4\right)$ and $\left(\sqrt{2}, -4\right)$: symmetric local and global minima (in the two convex bowls).
+- `*` at $(-2, 0)$ and $(2, 0)$: outer $x$-intercepts.
+- `*` at $(0, 0)$ (at the intersection of the $x$- and $y$-axes): central local maximum (concave-down arch).
+- `o` at $\left(-\frac{\sqrt{6}}{3}, -\frac{20}{9}\right)$ and $\left(\frac{\sqrt{6}}{3}, -\frac{20}{9}\right)$: inflection points lying strictly **between** the central maximum $(0, 0)$ and the respective minima $(\pm\sqrt{2}, -4)$, where curvature switches between $\cup$ and $\cap$.
+- `*` at $\left(-\sqrt{2}, -4\right)$ and $\left(\sqrt{2}, -4\right)$: two distinct symmetric local and global minima forming the W-shaped graph's two bottom valleys at height $y = -4$.
 
 ---
 

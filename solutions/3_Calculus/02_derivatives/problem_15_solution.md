@@ -102,12 +102,24 @@ Geometrically, $\frac{f(2 + h) - f(2)}{h}$ is the slope of the **secant line** j
 1. **Only Positive $h > 0$ Was Tested (Blind to Corners):**
    Testing $h = 1, 0.1, 0.01 > 0$ probes only the **right-hand** approach $h \to 0^+$. For example, if $g(x) = |x - 2|$, the difference quotient at $x_0 = 2$ equals $+1$ for *all* $h = 1, 0.1, 0.01$, falsely suggesting $g'(2) = 1$, even though for $h < 0$ the quotient is $-1$ and $g'(2)$ **does not exist**!
 2. **Infinitely Smaller Scales Remain Untested:**
-   A limit requires $\frac{f(x_0 + h) - f(x_0)}{h}$ to stay arbitrarily close to $L$ for *every* non-zero $h$ in a full punctured interval $0 < |h| < \delta$, not just at three isolated decimal points. A function with microscopic oscillations or a tiny corner at $|h| = 10^{-6}$ (such as $|x - 2 + 10^{-6}|$ or $(x - 2)\sin\left(\frac{\pi}{x - 2}\right)$) can look smooth at $h = 1, 0.1, 0.01$ while failing to have a derivative at $x_0 = 2$.
+   A limit requires $\frac{f(x_0 + h) - f(x_0)}{h}$ to stay arbitrarily close to $L$ for *every* non-zero $h$ in a full punctured interval $0 < |h| < \delta$, not just at three isolated decimal points. Consider, for instance, the continuous oscillatory function defined by $g(2) = 0$ and
+
+   $$
+   g(x) = (x - 2)\sin\!\left(\frac{\pi}{x - 2}\right) \qquad \text{for } x \neq 2.
+   $$
+
+   Its difference quotient at $x_0 = 2$ for any $h \neq 0$ is
+
+   $$
+   \frac{g(2 + h) - g(2)}{h} = \frac{h\sin(\pi / h) - 0}{h} = \sin\!\left(\frac{\pi}{h}\right).
+   $$
+
+   At $h = 1$, $0.1$, and $0.01$ (and indeed for every $h = 10^{-k}$ with $k \in \mathbb{N}$), this quotient evaluates to $\sin(\pi) = \sin(10\pi) = \sin(100\pi) = 0$, falsely suggesting $g'(2) = 0$. Yet as $h \to 0$, $\sin(\pi / h)$ oscillates endlessly between $-1$ and $+1$ (taking $+1$ at $h = \frac{1}{2n + 1/2}$ and $-1$ at $h = \frac{1}{2n - 1/2}$), so the limit does **not** exist and $g$ is not differentiable at $x_0 = 2$.
 3. **Practical Numerical Check vs. Proof:**
-   Finite-difference evaluations ($h = 0.01$) are an excellent sanity check to catch sign or rule errors in hand-computed derivatives, whereas only the analytical limit proof establishes exact differentiability.
+   Finite-difference evaluations ($h = 0.01$) are an excellent numerical sanity check to catch gross sign, coefficient, or rule errors in hand-computed derivatives, whereas only an analytical limit argument proves that the derivative exists and determines its exact value.
 
 ---
 
 ## Why This Exercise Matters
 
-- **Sanity-Checking Derivatives Numerically:** Whenever you differentiate a complicated function $f(x)$, plugging one number $x_0$ and $h = 0.01$ into $\frac{f(x_0 + 0.01) - f(x_0)}{0.01}$ immediately verifies whether your derivative formula is right!
+- **Numerical Sanity Check (Not a Proof):** Whenever you differentiate a complicated function $f(x)$, evaluating $\frac{f(x_0 + h) - f(x_0)}{h}$ at a small step such as $h = 0.01$ provides a quick numerical sanity check against gross algebraic or sign slips—though it remains an approximation check rather than a proof of differentiability or exactness.

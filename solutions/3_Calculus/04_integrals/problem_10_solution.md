@@ -75,19 +75,22 @@ $$
 
 Indeed, because $y = x^2 + 1$ is convex ($\cup$), the area $\frac{14}{3} \approx 4.67$ lies slightly below the trapezoidal midpoint average $\frac{1 + 5}{2} \cdot 2 = 6$ and comfortably between $2$ and $10$.
 
-#### Types of Computational Errors This Check Detects Immediately
+#### What Errors This Bounding Check Detects—and What It Cannot Detect
+
+The inequality $2 \le \int_{0}^{2}(x^2 + 1)\,dx \le 10$ (and, strictly, $2 < \int_{0}^{2}(x^2 + 1)\,dx < 10$ since $f$ is continuous and non-constant with $1 < x^2 + 1 < 5$ on $(0, 2)$) catches any computational mistake whose result falls **outside** the allowed interval:
 
 1. **Sign and Limit-Order Errors ($F(a) - F(b)$ instead of $F(b) - F(a)$):**
-   Subtracting in reverse order gives $-\frac{14}{3} < 0$, which violates the lower bound $\ge 2$ at once.
-2. **Power-Rule Coefficient Mistakes:**
-   Forgetting to divide $x^3$ by $3$ (writing $[x^3 + x]_0^2 = 8 + 2 = 10$) hits the upper rectangle bound $10$, which is impossible for a non-constant continuous curve strictly below $5$ on $[0, 2)$; multiplying by $3$ instead of dividing ($[3x^3 + x]_0^2 = 26$) exceeds $10$ dramatically.
-3. **Forgetting to Integrate a Constant Term:**
-   Leaving $+1$ unchanged instead of integrating to $+x$ gives $[\frac{1}{3}x^3 + 1]_0^2 = (\frac{8}{3} + 1) - (0 + 1) = \frac{8}{3}$ (or if combined with smaller intervals, can drop below $m(b - a)$).
-4. **Gross Arithmetic or Decimal Slips:**
-   Any order-of-magnitude slip outside $[2, 10]$ is flagged before turning in a calculation.
+   Subtracting in reverse order gives $-\frac{14}{3} < 0$, which lies outside $[2, 10]$ and violates the lower bound $\ge 2$ at once. Similarly, a sign slip on the linear term ($\left[\frac{x^3}{3} - x\right]_0^2 = \frac{8}{3} - 2 = \frac{2}{3} < 2$) immediately drops below the lower bound $2$.
+2. **Power-Rule Coefficient Mistakes Pushing Outside the Bounds:**
+   Multiplying by $3$ instead of dividing ($\left[3x^3 + x\right]_0^2 = 26$) exceeds the upper bound $10$ dramatically, and forgetting to divide $x^3$ by $3$ ($\left[x^3 + x\right]_0^2 = 8 + 2 = 10$) hits the upper rectangle bound $10$, which is impossible for a continuous integrand strictly below $5$ on $[0, 2)$.
+3. **Gross Arithmetic, Exponent, or Decimal Slips:**
+   Any order-of-magnitude or arithmetic error producing a number below $2$ or above $10$ is flagged immediately.
+
+**Limitation of the Check (Errors Inside $[2, 10]$ Are Not Caught):**
+Bounding provides a **necessary** condition for correctness, not a **sufficient** one: it rules out results outside $[2, 10]$, but it **cannot rule out every incorrect result that happens to fall inside $[2, 10]$**. For example, forgetting to integrate the constant term $+1$—writing $\left[\frac{1}{3}x^3 + 1\right]_0^2 = \left(\frac{8}{3} + 1\right) - (0 + 1) = \frac{8}{3} \approx 2.67$—produces an incorrect answer that still lies inside $[2, 10]$, so the bound check alone does **not** detect that error.
 
 ---
 
 ## Why This Exercise Matters
 
-- **10-Second Sanity Habit:** Bounding $m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$ takes almost no effort and acts as an automatic guardrail against sign flips and forgotten constants in definite integrals.
+- **10-Second Sanity Habit (and Its Scope):** Bounding $m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$ takes almost no effort and acts as an immediate guardrail against errors that push a value outside $[m(b - a), M(b - a)]$ (such as reversed limits, sign flips, or wrong factors), while reminding us that subtler errors landing inside the interval still require careful step-by-step verification.
